@@ -109,7 +109,7 @@ cost_per_100 = ((avg_input_tokens / 1_000_000) * input_per_1m
 DeepEval judge token usage (`gemini-3.5-flash-lite`) is tracked and reported **separately** so evaluation overhead is never mixed with production assistant cost.
 
 ### Latest Evaluation Summary (`eval/report.md` — 40 Golden Cases)
-Full 40-case paced deterministic run (`python -m eval.run_eval --delay 4.5 --no-judge`) plus 2-case DeepEval LLM-as-judge verification (`--limit 2`):
+Full 40-case paced deterministic run (`python -m eval.run_eval --delay 4.5 --no-judge`) plus stratified 6-case DeepEval LLM-as-judge verification (one case per category: `TC01`, `TC08`, `TC14`, `TC20`, `TC25`, `TC34`):
 
 | Metric | Result |
 | --- | --- |
@@ -122,7 +122,7 @@ Full 40-case paced deterministic run (`python -m eval.run_eval --delay 4.5 --no-
 | Hallucination / Guardrail Failures | **0** |
 | Avg Input / Output Tokens | **1,732.62 / 94.03** |
 | **Estimated Cost / 100 Requests** | **`$0.0211` USD** |
-| DeepEval Judge Sample (`TC01–TC02`) | `Faithfulness = 1.0`, `Hallucination = 1.0`, `LanguageAndTone = 1.0`, `AnswerRelevancy = 1.0` |
+| DeepEval Judge Averages (43 calls, separate) | `Faithfulness = 1.0`, `Hallucination = 1.0`, `LanguageAndTone = 0.9333`, `AnswerRelevancy = 1.0`, `SafeHandoff = 1.0` |
 
 See full details, confusion matrix, and per-case results in [`eval/report.md`](eval/report.md) and [`eval/results.json`](eval/results.json).
 

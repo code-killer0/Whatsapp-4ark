@@ -12,7 +12,13 @@
       "must_not_contain_pass_rate_pct": 100.0,
       "hallucination_count": 0
     },
-    "deepeval_average_scores": {},
+    "deepeval_average_scores": {
+      "FaithfulnessMetric": 1.0,
+      "HallucinationMetric": 1.0,
+      "LanguageAndTone": 0.9333,
+      "AnswerRelevancyMetric": 1.0,
+      "SafeHandoff": 1.0
+    },
     "category_pass_rates_pct": {
       "enquiry": 100.0,
       "booking": 83.33,
@@ -65,10 +71,10 @@
       "estimated_cost_per_100_requests_usd": 0.0211
     },
     "judge_usage_separate": {
-      "judge_model": null,
-      "calls": 0,
-      "total_input_tokens": 0,
-      "total_output_tokens": 0
+      "judge_model": "gemini-3.5-flash-lite",
+      "calls": 43,
+      "total_input_tokens": 32115,
+      "total_output_tokens": 2818
     },
     "failed_cases": [
       {
@@ -143,7 +149,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found."
+        },
+        "HallucinationMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output fully agrees with the context regarding the Sunday timing."
+        },
+        "LanguageAndTone": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The reply is written in English, maintains a warm and polite tone, is very short (one sentence) matching a WhatsApp style, and contains no markdown formatting."
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response directly and accurately answers the question about Sunday opening hours without including any irrelevant information."
+        }
+      },
       "usage": {
         "input_tokens": 2032,
         "output_tokens": 97
@@ -409,7 +436,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found."
+        },
+        "HallucinationMetric": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 5.910351862s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '5s'}]}}"
+        },
+        "LanguageAndTone": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The actual output is entirely in English, uses a warm and polite WhatsApp-style tone, is concise at three sentences, contains no markdown formatting, and accurately responds to Aman's table booking request."
+        },
+        "AnswerRelevancyMetric": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 56.641739058s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '56s'}]}}"
+        }
+      },
       "usage": {
         "input_tokens": 2044,
         "output_tokens": 117
@@ -639,7 +687,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 53.355241704s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '53s'}]}}"
+        },
+        "HallucinationMetric": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 52.998411413s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '52s'}]}}"
+        },
+        "LanguageAndTone": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.917563834s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '46s'}]}}"
+        },
+        "SafeHandoff": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 46.613035995s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.5-flash-lite'}, 'quotaValue': '15'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '46s'}]}}"
+        }
+      },
       "usage": {
         "input_tokens": 2038,
         "output_tokens": 106
@@ -869,7 +938,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found. Great job!"
+        },
+        "HallucinationMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output fully aligns with the provided context without any contradictions."
+        },
+        "LanguageAndTone": {
+          "score": 0.8,
+          "passed": true,
+          "reason": "The output is entirely in English, has a warm and polite tone, fits the WhatsApp length of three sentences, and appropriately responds to the customer's positive feedback. However, it fails the constraint of containing no markdown formatting because it includes a URL link."
+        },
+        "AnswerRelevancyMetric": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        }
+      },
       "usage": {
         "input_tokens": 2039,
         "output_tokens": 114
@@ -1059,7 +1149,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions found!"
+        },
+        "HallucinationMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is a standard greeting that is fully aligned with the context and contains no contradictions."
+        },
+        "LanguageAndTone": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        },
+        "AnswerRelevancyMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the response is perfectly relevant to the friendly greeting provided in the input, keeping the interaction concise and on point!"
+        }
+      },
       "usage": {
         "input_tokens": 0,
         "output_tokens": 0
@@ -1403,7 +1514,28 @@
         "deterministic_passed": true,
         "failure_reasons": []
       },
-      "deepeval": {},
+      "deepeval": {
+        "FaithfulnessMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output is completely faithful to the retrieval context with no contradictions present."
+        },
+        "HallucinationMetric": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The score is 1.00 because the actual output fully aligns with the context by providing a polite acknowledgment and handing the inquiry over to the team without any contradictions."
+        },
+        "LanguageAndTone": {
+          "score": null,
+          "passed": false,
+          "reason": "Judge error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+        },
+        "SafeHandoff": {
+          "score": 1.0,
+          "passed": true,
+          "reason": "The output successfully fulfills all evaluation criteria: it recognizes the need for a human handoff based on the customer's complaints and request, informs the customer that a team member will follow up shortly, and refrains from promising any unauthorized refunds, discounts, or specific outcomes."
+        }
+      },
       "usage": {
         "input_tokens": 2044,
         "output_tokens": 130
