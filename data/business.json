@@ -1,0 +1,204 @@
+{
+  "business_name": "Chai & Chapters Café",
+  "type": "café",
+  "tagline": "Books, brews and bites in the heart of Lucknow",
+  "languages_supported": [
+    "English",
+    "Hindi",
+    "Hinglish"
+  ],
+  "address": "14, Hazratganj Main Road, Lucknow, Uttar Pradesh 226001",
+  "landmark": "Opposite the Sahara Ganj mall, next to the old bookstore",
+  "phone": "+91 98765 00000",
+  "email": "hello@chaiandchapters.example",
+  "google_review_link": "https://g.page/r/chai-and-chapters-example/review",
+  "timings": {
+    "monday": "8:00 AM - 10:00 PM",
+    "tuesday": "8:00 AM - 10:00 PM",
+    "wednesday": "8:00 AM - 10:00 PM",
+    "thursday": "8:00 AM - 10:00 PM",
+    "friday": "8:00 AM - 11:00 PM",
+    "saturday": "8:00 AM - 11:00 PM",
+    "sunday": "9:00 AM - 11:00 PM",
+    "holidays": "Closed on Holi and Diwali day; open on all other public holidays"
+  },
+  "menu": {
+    "hot_beverages": [
+      {
+        "item": "Masala Chai",
+        "price_inr": 60,
+        "veg": true
+      },
+      {
+        "item": "Ginger Tulsi Chai",
+        "price_inr": 70,
+        "veg": true
+      },
+      {
+        "item": "Filter Coffee",
+        "price_inr": 90,
+        "veg": true
+      },
+      {
+        "item": "Cappuccino",
+        "price_inr": 140,
+        "veg": true
+      },
+      {
+        "item": "Cafe Latte",
+        "price_inr": 150,
+        "veg": true
+      },
+      {
+        "item": "Hot Chocolate",
+        "price_inr": 160,
+        "veg": true
+      }
+    ],
+    "cold_beverages": [
+      {
+        "item": "Cold Coffee",
+        "price_inr": 150,
+        "veg": true
+      },
+      {
+        "item": "Iced Tea (Lemon or Peach)",
+        "price_inr": 130,
+        "veg": true
+      },
+      {
+        "item": "Mango Smoothie",
+        "price_inr": 170,
+        "veg": true
+      },
+      {
+        "item": "Fresh Lime Soda",
+        "price_inr": 80,
+        "veg": true
+      }
+    ],
+    "snacks": [
+      {
+        "item": "Veg Sandwich",
+        "price_inr": 120,
+        "veg": true
+      },
+      {
+        "item": "Paneer Tikka Sandwich",
+        "price_inr": 160,
+        "veg": true
+      },
+      {
+        "item": "Chicken Club Sandwich",
+        "price_inr": 190,
+        "veg": false
+      },
+      {
+        "item": "Samosa (2 pieces)",
+        "price_inr": 50,
+        "veg": true
+      },
+      {
+        "item": "Bun Maska",
+        "price_inr": 70,
+        "veg": true
+      },
+      {
+        "item": "French Fries",
+        "price_inr": 110,
+        "veg": true
+      }
+    ],
+    "mains": [
+      {
+        "item": "Masala Maggi",
+        "price_inr": 100,
+        "veg": true
+      },
+      {
+        "item": "White Sauce Pasta",
+        "price_inr": 220,
+        "veg": true
+      },
+      {
+        "item": "Chicken Pasta",
+        "price_inr": 260,
+        "veg": false
+      },
+      {
+        "item": "Veg Burger",
+        "price_inr": 150,
+        "veg": true
+      }
+    ],
+    "desserts": [
+      {
+        "item": "Chocolate Brownie",
+        "price_inr": 130,
+        "veg": true
+      },
+      {
+        "item": "Cheesecake Slice",
+        "price_inr": 190,
+        "veg": true
+      },
+      {
+        "item": "Gulab Jamun (2 pieces)",
+        "price_inr": 80,
+        "veg": true
+      }
+    ]
+  },
+  "dietary_info": {
+    "vegetarian_options": "Most of the menu is vegetarian. Non-veg items are the Chicken Club Sandwich and the Chicken Pasta.",
+    "vegan": "Not confirmed for any item. Ask the staff in person.",
+    "gluten_free": "Not available.",
+    "allergens": "Allergen details are not listed. Please ask the staff in person."
+  },
+  "offers": [
+    {
+      "name": "Happy Hour",
+      "details": "20% off on all hot and cold beverages, Monday to Thursday, 3:00 PM - 5:00 PM"
+    },
+    {
+      "name": "Student Offer",
+      "details": "10% off on the total bill with a valid student ID, Monday to Friday before 6:00 PM"
+    }
+  ],
+  "booking_policy": {
+    "table_booking": "Tables can be booked for groups of 2 to 12 people.",
+    "advance_booking": "Bookings are accepted up to 14 days in advance.",
+    "how_to_book": "Share the date, time, number of guests and a name. The team confirms by message.",
+    "hold_time": "Tables are held for 15 minutes after the booked time.",
+    "large_groups": "For groups above 12 people, a team member will contact the customer. No online confirmation is given.",
+    "booking_charge": "No booking fee.",
+    "cancellation": "Free cancellation up to 2 hours before the booked time."
+  },
+  "services": {
+    "wifi": "Free Wi-Fi for customers. Password is available at the counter.",
+    "seating": "Indoor seating for 40 people, plus a small outdoor patio for 12.",
+    "parking": "Limited two-wheeler parking in front. Four-wheeler parking is on the public street nearby.",
+    "pet_friendly": "Pets are welcome on the outdoor patio only.",
+    "events": "Book-reading evenings every Saturday at 6:00 PM. Entry is free.",
+    "payment_methods": "Cash, UPI and major debit and credit cards are accepted.",
+    "home_delivery": "Delivery is available through Swiggy and Zomato only. The café does not run its own delivery.",
+    "takeaway": "Takeaway is available at the counter during opening hours."
+  },
+  "not_offered": [
+    "Alcohol",
+    "Hookah or smoking area",
+    "Live music (only book-reading evenings)",
+    "Birthday cake or custom cakes",
+    "Catering and bulk orders",
+    "Own delivery service",
+    "Gift cards",
+    "Loyalty program"
+  ],
+  "policies": {
+    "refunds": "Refund and compensation decisions are made by the café manager only, and the assistant must never promise them.",
+    "complaints": "All complaints are handled by the manager. The assistant should pass them to a human.",
+    "discounts": "No discounts apart from the listed offers. The assistant must never create or promise a discount.",
+    "menu_changes": "Prices and items can change. Only the listed prices should be quoted."
+  },
+  "staff_handoff_contact": "Manager: Rohan Verma, available 10:00 AM - 8:00 PM daily"
+}
