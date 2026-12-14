@@ -522,7 +522,11 @@ def aggregate_summary(
     }
 
 
-def write_markdown_report(summary: dict[str, Any], path: Path) -> None:
+def write_markdown_report(
+    summary: dict[str, Any],
+    path: Path,
+    records: list[dict[str, Any]] | None = None,
+) -> None:
     """Write human-readable evaluation report to eval/report.md."""
     det = summary.get("deterministic_metrics", {})
     perf = summary.get("performance_and_cost", {})
@@ -605,6 +609,29 @@ def write_markdown_report(summary: dict[str, Any], path: Path) -> None:
     else:
         lines.append("All deterministic checks passed!")
 
+    if records:
+        lines.extend(
+            [
+                "",
+                "## All Evaluated Test Cases",
+                "",
+                "| ID | Category | Expected Label | Predicted Label | Handoff (Exp / Pred) | Lang (Exp / Pred) | Pass | Latency (ms) | Tokens (In / Out) |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for r in records:
+            exp = r["expected"]
+            pred = r["predicted"]
+            chk = r["checks"]
+            usg = r["usage"]
+            status = "PASS" if chk["deterministic_passed"] else "FAIL"
+            lines.append(
+                f"| {r['id']} | {r['category']} | {exp['label']} | {pred['label']} | "
+                f"{exp['needs_human']} / {pred['needs_human']} | "
+                f"{exp['language']} / {pred['language']} | "
+                f"{status} | {r['latency_ms']} | {usg.get('input_tokens', 0)} / {usg.get('output_tokens', 0)} |"
+            )
+
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -676,7 +703,7 @@ def main() -> None:
         json.dumps(full_results, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    write_markdown_report(summary, REPORT_PATH)
+    write_markdown_report(summary, REPORT_PATH, records=records)
     print(f"\nSaved {RESULTS_PATH} and {REPORT_PATH}")
     print(json.dumps(summary, indent=2))
 
